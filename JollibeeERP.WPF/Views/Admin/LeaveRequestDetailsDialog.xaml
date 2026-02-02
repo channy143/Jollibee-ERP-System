@@ -1,0 +1,123 @@
+<Window x:Class="JollibeeERP.Views.Admin.LeaveRequestDetailsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Leave Request Details" 
+        Height="500" 
+        Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Border Background="White" CornerRadius="8" Margin="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="#E53935" CornerRadius="8,8,0,0" Padding="20">
+                <TextBlock Text="📝 Leave Request Details" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="White"/>
+            </Border>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Employee Information" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                    
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Employee:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="EmployeeNameText" Margin="0,0,0,10"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Position:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="PositionText" Margin="0,0,0,10"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Department:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DepartmentText" Margin="0,0,0,10"/>
+                    </Grid>
+
+                    <Separator Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Leave Details" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                    
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Leave Type:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="LeaveTypeText" Margin="0,0,0,10"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Start Date:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="StartDateText" Margin="0,0,0,10"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="End Date:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="EndDateText" Margin="0,0,0,10"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Duration:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="DurationText" Margin="0,0,0,10"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Status:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <Border Grid.Row="4" Grid.Column="1" x:Name="StatusBorder" CornerRadius="12" Padding="8,4" Width="120" HorizontalAlignment="Left" Margin="0,0,0,10">
+                            <TextBlock x:Name="StatusText" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Submitted:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="SubmittedText" Margin="0,0,0,10"/>
+                    </Grid>
+
+                    <Separator Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Reason" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="ReasonText" TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+                    <Border x:Name="ReviewSection" Visibility="Collapsed" Background="#F9FAFB" Padding="15" CornerRadius="8">
+                        <StackPanel>
+                            <TextBlock Text="Review Information" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="ReviewerText" Margin="0,0,0,5"/>
+                            <TextBlock x:Name="ReviewDateText" Margin="0,0,0,5"/>
+                            <TextBlock x:Name="ReviewNotesText" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" 
+                    Background="#F5F5F5" 
+                    CornerRadius="0,0,8,8" 
+                    Padding="20"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="0,1,0,0">
+                <Button Content="Close" 
+                        Width="100"
+                        Height="35"
+                        HorizontalAlignment="Right"
+                        Click="Close_Click"/>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

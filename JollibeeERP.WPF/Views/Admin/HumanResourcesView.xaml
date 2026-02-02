@@ -1,0 +1,540 @@
+<Page x:Class="JollibeeERP.Views.Admin.HumanResourcesView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d" 
+      d:DesignHeight="800" d:DesignWidth="1200"
+      Title="Human Resources">
+
+    <Page.Resources>
+        <!-- Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Primary Button Style -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E53935"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D32F2F"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Secondary Button Style -->
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E0E0E0"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Action Button Style (used by Leave Request tab buttons) -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E53935"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C62828"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" Padding="30,20" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Human Resources" FontSize="28" FontWeight="Bold" Foreground="#333"/>
+                    <TextBlock Text="Manage employees, attendance, and schedules" FontSize="14" Foreground="#666" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <TabControl Grid.Row="1" Margin="30,20" BorderThickness="0" Background="Transparent">
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border Name="Border" Background="Transparent" BorderThickness="0" Padding="20,10" Margin="0,0,5,0">
+                                    <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="White"/>
+                                        <Setter TargetName="Border" Property="BorderThickness" Value="0,0,0,3"/>
+                                        <Setter TargetName="Border" Property="BorderBrush" Value="#E53935"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="#F5F5F5"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="FontSize" Value="14"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Foreground" Value="#666"/>
+                </Style>
+            </TabControl.Resources>
+
+            <!-- EMPLOYEES TAB -->
+            <TabItem Header="👥 Employees">
+                <Border Style="{StaticResource CardStyle}" Margin="0,10,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Action Bar -->
+                        <Grid Grid.Row="0" Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="EmployeeSearchBox"
+                                     Grid.Column="0"
+                                     Width="300"
+                                     Padding="10"
+                                     FontSize="14"
+                                     HorizontalAlignment="Left"
+                                     TextChanged="EmployeeSearch_Changed">
+                                <TextBox.Style>
+                                    <Style TargetType="TextBox">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="TextBox">
+                                                    <Border Background="White" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6">
+                                                        <Grid>
+                                                            <TextBlock Text="🔍 Search employees..." 
+                                                                       Foreground="#999" 
+                                                                       Margin="10,0,0,0"
+                                                                       VerticalAlignment="Center"
+                                                                       IsHitTestVisible="False">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                            <ScrollViewer x:Name="PART_ContentHost" Margin="10,0,0,0"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </TextBox.Style>
+                            </TextBox>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="➕ Add Employee"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Click="AddEmployee_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Employees DataGrid -->
+                        <DataGrid x:Name="EmployeesDataGrid"
+                                  Grid.Row="1"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  GridLinesVisibility="None"
+                                  HeadersVisibility="Column"
+                                  Background="White"
+                                  BorderThickness="0"
+                                  RowHeight="50">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Employee Code" Binding="{Binding EmployeeCode}" Width="120"/>
+                                <DataGridTextColumn Header="Name" Binding="{Binding FullName}" Width="200"/>
+                                <DataGridTextColumn Header="Position" Binding="{Binding Position}" Width="150"/>
+                                <DataGridTextColumn Header="Department" Binding="{Binding Department}" Width="150"/>
+                                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"/>
+                                <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="120"/>
+                                <DataGridTextColumn Header="Salary" Binding="{Binding Salary, StringFormat='₱{0:N2}'}" Width="120"/>
+                                <DataGridTemplateColumn Header="Status" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding StatusColor}" CornerRadius="4" Padding="8,4">
+                                                <TextBlock Text="{Binding Status}" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="Actions" Width="200">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <Button Content="👁️ View" 
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Margin="0,0,5,0"
+                                                        Tag="{Binding}"
+                                                        Click="ViewEmployee_Click"/>
+                                                <Button Content="✏️ Edit" 
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Margin="0,0,5,0"
+                                                        Tag="{Binding}"
+                                                        Click="EditEmployee_Click"/>
+                                                <Button Content="🗑️ Delete" 
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Tag="{Binding}"
+                                                        Click="DeleteEmployee_Click"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <!-- ATTENDANCE TAB -->
+            <TabItem Header="📋 Attendance">
+                <Border Style="{StaticResource CardStyle}" Margin="0,10,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Action Bar -->
+                        <Grid Grid.Row="0" Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,10,0">
+                                <TextBlock Text="From:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <DatePicker x:Name="AttendanceStartDate" Width="150" SelectedDateChanged="AttendanceDate_Changed"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,0">
+                                <TextBlock Text="To:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <DatePicker x:Name="AttendanceEndDate" Width="150" SelectedDateChanged="AttendanceDate_Changed"/>
+                            </StackPanel>
+
+                            <ComboBox x:Name="AttendanceEmployeeFilter"
+                                      Grid.Column="2"
+                                      Width="200"
+                                      Margin="0,0,10,0"
+                                      SelectionChanged="AttendanceEmployee_Changed">
+                                <ComboBoxItem Content="All Employees" IsSelected="True"/>
+                            </ComboBox>
+
+                            <Button Grid.Column="4"
+                                    Content="➕ Record Attendance"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Click="RecordAttendance_Click"/>
+                        </Grid>
+
+                        <!-- Attendance DataGrid -->
+                        <DataGrid x:Name="AttendanceDataGrid"
+                                  Grid.Row="1"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  GridLinesVisibility="None"
+                                  HeadersVisibility="Column"
+                                  Background="White"
+                                  BorderThickness="0"
+                                  RowHeight="50">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='yyyy-MM-dd'}" Width="120"/>
+                                <DataGridTextColumn Header="Employee" Binding="{Binding Employee.FullName}" Width="200"/>
+                                <DataGridTextColumn Header="Time In" Binding="{Binding TimeIn, StringFormat='hh\\:mm'}" Width="100"/>
+                                <DataGridTextColumn Header="Time Out" Binding="{Binding TimeOut, StringFormat='hh\\:mm'}" Width="100"/>
+                                <DataGridTextColumn Header="Hours Worked" Binding="{Binding HoursWorked, StringFormat='{}{0:F2} hrs'}" Width="120"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                                <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+                                <DataGridTemplateColumn Header="Actions" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="✏️ Edit" 
+                                                    Style="{StaticResource SecondaryButtonStyle}"
+                                                    Tag="{Binding}"
+                                                    Click="EditAttendance_Click"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <!-- SCHEDULES TAB -->
+            <TabItem Header="📅 Schedules">
+                <Border Style="{StaticResource CardStyle}" Margin="0,10,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Action Bar -->
+                        <Grid Grid.Row="0" Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,10,0">
+                                <TextBlock Text="From:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <DatePicker x:Name="ScheduleStartDate" Width="150" SelectedDateChanged="ScheduleDate_Changed"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,0">
+                                <TextBlock Text="To:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <DatePicker x:Name="ScheduleEndDate" Width="150" SelectedDateChanged="ScheduleDate_Changed"/>
+                            </StackPanel>
+
+                            <ComboBox x:Name="ScheduleEmployeeFilter"
+                                      Grid.Column="2"
+                                      Width="200"
+                                      Margin="0,0,10,0"
+                                      SelectionChanged="ScheduleEmployee_Changed">
+                                <ComboBoxItem Content="All Employees" IsSelected="True"/>
+                            </ComboBox>
+
+                            <Button Grid.Column="4"
+                                    Content="➕ Add Schedule"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Click="AddSchedule_Click"/>
+                        </Grid>
+
+                        <!-- Schedules DataGrid -->
+                        <DataGrid x:Name="SchedulesDataGrid"
+                                  Grid.Row="1"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  GridLinesVisibility="None"
+                                  HeadersVisibility="Column"
+                                  Background="White"
+                                  BorderThickness="0"
+                                  RowHeight="50">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='yyyy-MM-dd'}" Width="120"/>
+                                <DataGridTextColumn Header="Employee" Binding="{Binding Employee.FullName}" Width="200"/>
+                                <DataGridTextColumn Header="Shift Start" Binding="{Binding ShiftStart, StringFormat='hh\\:mm'}" Width="120"/>
+                                <DataGridTextColumn Header="Shift End" Binding="{Binding ShiftEnd, StringFormat='hh\\:mm'}" Width="120"/>
+                                <DataGridTextColumn Header="Branch" Binding="{Binding Branch}" Width="150"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120"/>
+                                <DataGridTemplateColumn Header="Actions" Width="200">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <Button Content="✏️ Edit" 
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Margin="0,0,5,0"
+                                                        Tag="{Binding}"
+                                                        Click="EditSchedule_Click"/>
+                                                <Button Content="🗑️ Delete" 
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Tag="{Binding}"
+                                                        Click="DeleteSchedule_Click"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <!-- Leave Requests Tab -->
+            <TabItem Header="📝 Leave Requests">
+                <Border Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Action Bar -->
+                        <Grid Grid.Row="0" Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Status:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+                                <ComboBox x:Name="LeaveStatusFilter" Width="150" SelectionChanged="LeaveStatus_Changed">
+                                    <ComboBoxItem Content="All Requests" IsSelected="True"/>
+                                    <ComboBoxItem Content="Pending" Tag="pending"/>
+                                    <ComboBoxItem Content="Approved" Tag="approved"/>
+                                    <ComboBoxItem Content="Rejected" Tag="rejected"/>
+                                </ComboBox>
+
+                                <TextBlock Text="Employee:" VerticalAlignment="Center" Margin="20,0,10,0" FontWeight="SemiBold"/>
+                                <ComboBox x:Name="LeaveEmployeeFilter" Width="200" SelectionChanged="LeaveEmployee_Changed"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="1" x:Name="PendingCountText" 
+                                       Text="0 Pending Requests" 
+                                       FontSize="14" 
+                                       FontWeight="Bold" 
+                                       Foreground="#E53935"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Leave Requests DataGrid -->
+                        <DataGrid Grid.Row="1" 
+                                  x:Name="LeaveRequestsDataGrid"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="None"
+                                  Background="White"
+                                  RowHeight="50"
+                                  AlternatingRowBackground="#F9FAFB">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Request ID" Binding="{Binding LeaveRequestId}" Width="100"/>
+                                <DataGridTextColumn Header="Employee" Binding="{Binding EmployeeName}" Width="150"/>
+                                <DataGridTextColumn Header="Leave Type" Binding="{Binding LeaveTypeDisplay}" Width="120"/>
+                                <DataGridTextColumn Header="Date Range" Binding="{Binding DateRange}" Width="180"/>
+                                <DataGridTextColumn Header="Days" Binding="{Binding DaysCount}" Width="60"/>
+                                <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="*"/>
+                                
+                                <DataGridTemplateColumn Header="Status" Width="120">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding StatusColor}" 
+                                                    CornerRadius="12" 
+                                                    Padding="8,4">
+                                                <TextBlock Text="{Binding StatusDisplay}" 
+                                                           Foreground="White" 
+                                                           FontWeight="SemiBold"
+                                                           HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Header="Actions" Width="200">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <Button Content="👁️ View" 
+                                                        Style="{StaticResource ActionButtonStyle}"
+                                                        Margin="0,0,5,0"
+                                                        Tag="{Binding}"
+                                                        Click="ViewLeaveRequest_Click"/>
+                                                <Button Content="✅ Approve" 
+                                                        Style="{StaticResource ActionButtonStyle}"
+                                                        Margin="0,0,5,0"
+                                                        Tag="{Binding}"
+                                                        Click="ApproveLeave_Click"
+                                                        Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}}"/>
+                                                <Button Content="❌ Reject" 
+                                                        Style="{StaticResource ActionButtonStyle}"
+                                                        Tag="{Binding}"
+                                                        Click="RejectLeave_Click"
+                                                        Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>

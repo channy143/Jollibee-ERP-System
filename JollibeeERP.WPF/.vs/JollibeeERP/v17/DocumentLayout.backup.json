@@ -1,0 +1,696 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\customer\\kioskwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\customer\\kioskwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\kiosknotificationdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\kiosknotificationdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\salesreportsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\salesreportsview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\customer\\orderwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\customer\\orderwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\customer\\userportalwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\customer\\userportalwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\startupwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\startupwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\humanresourcesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\humanresourcesview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\hrmanagementview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\hrmanagementview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\inventorymanagementview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\inventorymanagementview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\viewemployeedialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\viewemployeedialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\salestrenddialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\salestrenddialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\salesreportdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\salesreportdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\reportgeneratordialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\reportgeneratordialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\postransactionsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\postransactionsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\posterminalwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\posterminalwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\possystemview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\possystemview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\possettingsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\possettingsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\payrollview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\payrollview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\payrollsettingsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\payrollsettingsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\payrollhistorydialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\payrollhistorydialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\payrollgeneratordialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\payrollgeneratordialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\payrollexportdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\payrollexportdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\payrolldetailsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\payrolldetailsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\ordermanagementview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\ordermanagementview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\orderdetailsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\orderdetailsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\neworderdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\neworderdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\maindashboardwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\maindashboardwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\loyaltyprogramdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\loyaltyprogramdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\kiosksettingsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\kiosksettingsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\kioskreportsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\kioskreportsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\inventoryreportdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\inventoryreportdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\feedbackviewerwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\feedbackviewerwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\feedbackanalyticsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\feedbackanalyticsdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\editinventorydialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\editinventorydialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\editemployeedialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\editemployeedialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\customerengagementview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\customerengagementview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\createpromotiondialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\createpromotiondialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\adminloginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\adminloginwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\adminkioskwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\adminkioskwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\addinventorydialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\addinventorydialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\admin\\addemployeedialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\admin\\addemployeedialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\customer\\feedbackwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\customer\\feedbackwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\customer\\receiptwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\customer\\receiptwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|c:\\users\\jhone\\jabe\\jollibeeerp.wpf\\views\\customer\\rewardswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E39691DD-E1A8-4177-AF62-854388281255}|JollibeeERP.csproj|solutionrelative:views\\customer\\rewardswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SalesReportsView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\SalesReportsView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\SalesReportsView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\SalesReportsView.xaml",
+              "RelativeToolTip": "Views\\Admin\\SalesReportsView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:35:30.09Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "KioskNotificationDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\KioskNotificationDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\KioskNotificationDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\KioskNotificationDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\KioskNotificationDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:39:29.148Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "KioskWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\KioskWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Customer\\KioskWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\KioskWindow.xaml",
+              "RelativeToolTip": "Views\\Customer\\KioskWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T09:48:46.427Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "OrderWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\OrderWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Customer\\OrderWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\OrderWindow.xaml",
+              "RelativeToolTip": "Views\\Customer\\OrderWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T09:47:54.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "InventoryManagementView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\InventoryManagementView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\InventoryManagementView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\InventoryManagementView.xaml",
+              "RelativeToolTip": "Views\\Admin\\InventoryManagementView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T11:23:06.867Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UserPortalWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\UserPortalWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Customer\\UserPortalWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\UserPortalWindow.xaml",
+              "RelativeToolTip": "Views\\Customer\\UserPortalWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T07:40:04.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "StartupWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\StartupWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\StartupWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\StartupWindow.xaml",
+              "RelativeToolTip": "Views\\StartupWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-10T21:05:25.505Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HumanResourcesView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\HumanResourcesView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\HumanResourcesView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\HumanResourcesView.xaml",
+              "RelativeToolTip": "Views\\Admin\\HumanResourcesView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-10T03:21:16.422Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ReportGeneratorDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\ReportGeneratorDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ReportGeneratorDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\ReportGeneratorDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\ReportGeneratorDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:35:09.35Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "HRManagementView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\HRManagementView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\HRManagementView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\HRManagementView.xaml",
+              "RelativeToolTip": "Views\\Admin\\HRManagementView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T11:23:16.4Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ViewEmployeeDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\ViewEmployeeDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ViewEmployeeDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\ViewEmployeeDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\ViewEmployeeDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:44:35.498Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SalesTrendDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\SalesTrendDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\SalesTrendDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\SalesTrendDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\SalesTrendDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:35:36.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SalesReportDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\SalesReportDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\SalesReportDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\SalesReportDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\SalesReportDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:34:50.885Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "POSTransactionsDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\POSTransactionsDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\POSTransactionsDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\POSTransactionsDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\POSTransactionsDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:43:46.351Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "POSSystemView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\POSSystemView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\POSSystemView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\POSSystemView.xaml",
+              "RelativeToolTip": "Views\\Admin\\POSSystemView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:34:39.631Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "POSSettingsDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\POSSettingsDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\POSSettingsDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\POSSettingsDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\POSSettingsDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:43:18.872Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "PayrollView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PayrollView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollView.xaml",
+              "RelativeToolTip": "Views\\Admin\\PayrollView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:34:34.581Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "POSTerminalWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\POSTerminalWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\POSTerminalWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\POSTerminalWindow.xaml",
+              "RelativeToolTip": "Views\\Admin\\POSTerminalWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:34:43.564Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "PayrollSettingsDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollSettingsDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PayrollSettingsDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollSettingsDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\PayrollSettingsDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:34:17.808Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "PayrollGeneratorDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollGeneratorDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PayrollGeneratorDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollGeneratorDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\PayrollGeneratorDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:33:10.376Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "PayrollHistoryDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollHistoryDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PayrollHistoryDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollHistoryDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\PayrollHistoryDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:33:37.103Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "PayrollExportDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollExportDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PayrollExportDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollExportDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\PayrollExportDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:41:57.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "PayrollDetailsDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollDetailsDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PayrollDetailsDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\PayrollDetailsDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\PayrollDetailsDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:41:47.044Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "OrderDetailsDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\OrderDetailsDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\OrderDetailsDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\OrderDetailsDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\OrderDetailsDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:32:46.369Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "NewOrderDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\NewOrderDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\NewOrderDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\NewOrderDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\NewOrderDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T11:24:28.786Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "OrderManagementView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\OrderManagementView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\OrderManagementView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\OrderManagementView.xaml",
+              "RelativeToolTip": "Views\\Admin\\OrderManagementView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T11:24:55.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "MainDashboardWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\MainDashboardWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\MainDashboardWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\MainDashboardWindow.xaml",
+              "RelativeToolTip": "Views\\Admin\\MainDashboardWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T07:31:23.226Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "LoyaltyProgramDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\LoyaltyProgramDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\LoyaltyProgramDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\LoyaltyProgramDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\LoyaltyProgramDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:31:58.755Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "KioskSettingsDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\KioskSettingsDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\KioskSettingsDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\KioskSettingsDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\KioskSettingsDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:40:01.779Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "KioskReportsDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\KioskReportsDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\KioskReportsDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\KioskReportsDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\KioskReportsDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:39:47.264Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "InventoryReportDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\InventoryReportDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\InventoryReportDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\InventoryReportDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\InventoryReportDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:39:09.28Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "FeedbackViewerWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\FeedbackViewerWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\FeedbackViewerWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\FeedbackViewerWindow.xaml",
+              "RelativeToolTip": "Views\\Admin\\FeedbackViewerWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:31:26.73Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "FeedbackAnalyticsDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\FeedbackAnalyticsDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\FeedbackAnalyticsDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\FeedbackAnalyticsDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\FeedbackAnalyticsDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:31:10.784Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "EditInventoryDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\EditInventoryDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\EditInventoryDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\EditInventoryDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\EditInventoryDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:38:44.189Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "EditEmployeeDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\EditEmployeeDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\EditEmployeeDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\EditEmployeeDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\EditEmployeeDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T14:38:25.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "CreatePromotionDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\CreatePromotionDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\CreatePromotionDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\CreatePromotionDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\CreatePromotionDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:30:27.104Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "CustomerEngagementView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\CustomerEngagementView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\CustomerEngagementView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\CustomerEngagementView.xaml",
+              "RelativeToolTip": "Views\\Admin\\CustomerEngagementView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:30:42.267Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "DashboardView.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\DashboardView.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\DashboardView.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\DashboardView.xaml",
+              "RelativeToolTip": "Views\\Admin\\DashboardView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T07:31:07.964Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "AdminLoginWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\AdminLoginWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\AdminLoginWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\AdminLoginWindow.xaml",
+              "RelativeToolTip": "Views\\Admin\\AdminLoginWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T07:30:52.577Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "AdminKioskWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\AdminKioskWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\AdminKioskWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\AdminKioskWindow.xaml",
+              "RelativeToolTip": "Views\\Admin\\AdminKioskWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T13:27:57.447Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "AddInventoryDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\AddInventoryDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\AddInventoryDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\AddInventoryDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\AddInventoryDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T11:23:22.87Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "AddEmployeeDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\AddEmployeeDialog.xaml",
+              "RelativeDocumentMoniker": "Views\\Admin\\AddEmployeeDialog.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Admin\\AddEmployeeDialog.xaml",
+              "RelativeToolTip": "Views\\Admin\\AddEmployeeDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T11:24:13.047Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "RewardsWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\RewardsWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Customer\\RewardsWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\RewardsWindow.xaml",
+              "RelativeToolTip": "Views\\Customer\\RewardsWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T09:53:18.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "FeedbackWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\FeedbackWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Customer\\FeedbackWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\FeedbackWindow.xaml",
+              "RelativeToolTip": "Views\\Customer\\FeedbackWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T09:48:30.499Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "ReceiptWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\ReceiptWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\Customer\\ReceiptWindow.xaml",
+              "ToolTip": "C:\\Users\\jhone\\Jabe\\JollibeeERP.WPF\\Views\\Customer\\ReceiptWindow.xaml",
+              "RelativeToolTip": "Views\\Customer\\ReceiptWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-11-09T10:26:38.054Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

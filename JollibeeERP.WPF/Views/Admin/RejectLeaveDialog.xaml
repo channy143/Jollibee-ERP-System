@@ -1,0 +1,64 @@
+<Window x:Class="JollibeeERP.Views.Admin.RejectLeaveDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Reject Leave Request" 
+        Height="300" 
+        Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Border Background="White" CornerRadius="8" Margin="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="#E53935" CornerRadius="8,8,0,0" Padding="20">
+                <TextBlock Text="❌ Reject Leave Request" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="White"/>
+            </Border>
+
+            <!-- Form -->
+            <StackPanel Grid.Row="1" Margin="20">
+                <TextBlock Text="Reason for Rejection *" 
+                           FontSize="14" 
+                           FontWeight="SemiBold" 
+                           Margin="0,0,0,8"/>
+                <TextBox x:Name="ReasonTextBox" 
+                         Height="100"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         Padding="10"/>
+            </StackPanel>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" 
+                    Background="#F5F5F5" 
+                    CornerRadius="0,0,8,8" 
+                    Padding="20"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancel" 
+                            Width="100"
+                            Height="35"
+                            Margin="0,0,10,0"
+                            Click="Cancel_Click"/>
+                    <Button Content="Reject" 
+                            Width="100"
+                            Height="35"
+                            Background="#E53935"
+                            Foreground="White"
+                            Click="Reject_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

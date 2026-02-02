@@ -1,0 +1,98 @@
+<Window x:Class="JollibeeERP.Views.Admin.PayrollHistoryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Payroll History" 
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#059669" Padding="25">
+            <StackPanel>
+                <TextBlock Text="📋 Payroll History" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                <TextBlock Text="View all processed payroll records" FontSize="14" Foreground="White" Opacity="0.9"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Filters -->
+        <Border Grid.Row="1" Background="White" Padding="25" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Period:" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Grid.Column="1" x:Name="PeriodFilterComboBox" Padding="10" FontSize="14">
+                    <ComboBoxItem Content="All Periods" IsSelected="True"/>
+                    <ComboBoxItem Content="Last 3 Months"/>
+                    <ComboBoxItem Content="Last 6 Months"/>
+                    <ComboBoxItem Content="This Year"/>
+                </ComboBox>
+
+                <TextBlock Grid.Column="3" Text="Employee:" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Grid.Column="4" x:Name="EmployeeFilterComboBox" Padding="10" FontSize="14">
+                    <ComboBoxItem Content="All Employees" IsSelected="True"/>
+                    <ComboBoxItem Content="Juan Dela Cruz"/>
+                    <ComboBoxItem Content="Maria Santos"/>
+                    <ComboBoxItem Content="Pedro Garcia"/>
+                </ComboBox>
+            </Grid>
+        </Border>
+
+        <!-- Payroll Records -->
+        <Border Grid.Row="2" Background="White" Margin="25" Padding="25" CornerRadius="8">
+            <StackPanel>
+                <TextBlock Text="Payroll Records" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+                
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Height="400">
+                    <DataGrid x:Name="PayrollHistoryGrid"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              BorderThickness="1"
+                              BorderBrush="#E5E7EB">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Payroll ID" Binding="{Binding PayrollId}" Width="120"/>
+                            <DataGridTextColumn Header="Period" Binding="{Binding Period}" Width="200"/>
+                            <DataGridTextColumn Header="Employees" Binding="{Binding EmployeeCount}" Width="100"/>
+                            <DataGridTextColumn Header="Total Amount" Binding="{Binding TotalAmount, StringFormat='₱{0:N2}'}" Width="150"/>
+                            <DataGridTextColumn Header="Processed Date" Binding="{Binding ProcessedDate, StringFormat='MMM dd, yyyy'}" Width="150"/>
+                            <DataGridTextColumn Header="Processed By" Binding="{Binding ProcessedBy}" Width="*"/>
+                            <DataGridTemplateColumn Header="Actions" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="👁️" ToolTip="View Details" Padding="8" Margin="2" Click="ViewDetails_Click" Tag="{Binding}"/>
+                                            <Button Content="📄" ToolTip="Export" Padding="8" Margin="2" Click="Export_Click" Tag="{Binding}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="3" Background="White" Padding="25" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <Grid>
+                <Button Content="📊 Export All" Width="130" Padding="15,10" HorizontalAlignment="Left" Background="#059669" Foreground="White" FontWeight="SemiBold" Click="ExportAll_Click" Height="40"/>
+                <Button Content="Close" Width="120" Padding="15,10" HorizontalAlignment="Right" Click="Close_Click" Height="40" Foreground="White"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

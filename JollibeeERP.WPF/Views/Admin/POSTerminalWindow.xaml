@@ -1,0 +1,185 @@
+<Window x:Class="JollibeeERP.Views.Admin.POSTerminalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="POS Terminal" 
+        Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Panel - Menu Items -->
+        <Border Grid.Column="0" Background="White" Margin="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border Grid.Row="0" Background="#DC2626" Padding="20">
+                    <Grid>
+                        <TextBlock Text="🍔 POS Terminal" FontSize="24" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock x:Name="ClockText" Text="12:00 PM" FontSize="16" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Category Buttons -->
+                <ScrollViewer Grid.Row="1" Margin="20,20,20,10"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="📋 All" Width="140" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="All"/>
+                        <Button Content="🍗 Chicken / Fried Chicken" Width="180" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Chicken / Fried Chicken"/>
+                        <Button Content="🍔 Burgers" Width="140" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Burgers"/>
+                        <Button Content="🍚 Rice Meals" Width="150" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Rice Meals"/>
+                        <Button Content="🍝 Spaghetti &amp; Pasta" Width="190" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Spaghetti &amp; Pasta"/>
+                        <Button Content="🍗 Family / Bucket / Share Meals" Width="230" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Family / Bucket / Share Meals"/>
+                        <Button Content="🍳 Breakfast" Width="140" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Breakfast"/>
+                        <Button Content="🍟 Sides &amp; Snacks" Width="180" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Sides &amp; Snacks"/>
+                        <Button Content="🥧 Desserts &amp; Pies" Width="180" Height="50" Margin="0,0,10,0" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Desserts &amp; Pies"/>
+                        <Button Content="🥤 Drinks &amp; Beverages" Width="200" Height="50" FontSize="14" FontWeight="SemiBold" Click="Category_Click" Tag="Drinks &amp; Beverages"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Menu Items Grid -->
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="20,10,20,20">
+                    <ItemsControl x:Name="MenuItemsControl">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Width="180" Height="180" Margin="10" Click="MenuItem_Click" Tag="{Binding}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="PART_Border" Background="White" BorderBrush="#E5E7EB" BorderThickness="2" CornerRadius="12" Cursor="Hand" Padding="15">
+                                                <Border.Effect>
+                                                    <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                                                </Border.Effect>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <Grid Margin="0,0,0,10">
+                                                        <Image x:Name="ItemImage"
+                                                               Source="{Binding ImageData, Converter={StaticResource ByteArrayToImageConverter}}"
+                                                               Stretch="UniformToFill"
+                                                               Height="80"
+                                                               Width="80"
+                                                               ClipToBounds="True"
+                                                               Visibility="Visible"/>
+                                                        <TextBlock x:Name="ItemIcon"
+                                                                   Text="{Binding Icon}"
+                                                                   FontSize="48"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center"
+                                                                   Visibility="Collapsed"/>
+                                                    </Grid>
+                                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                                    <TextBlock Text="{Binding Price, StringFormat='₱{0:F2}'}" FontSize="16" FontWeight="Bold" Foreground="#DC2626" TextAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="PART_Border" Property="Background" Value="#FEF3C7"/>
+                                                </Trigger>
+                                                <DataTrigger Binding="{Binding ImageData}" Value="{x:Null}">
+                                                    <Setter TargetName="ItemImage" Property="Visibility" Value="Collapsed"/>
+                                                    <Setter TargetName="ItemIcon" Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Right Panel - Order Summary -->
+        <Border Grid.Column="1" Background="White" Margin="15,15,15,15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Order Header -->
+                <Border Grid.Row="0" Background="#FEF3C7" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Current Order" FontSize="20" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock x:Name="OrderNumberText" Text="Order #001" FontSize="14" Foreground="#6B7280"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Order Items -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20">
+                    <ItemsControl x:Name="OrderItemsControl">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="0,15">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="-" Width="30" Height="30" Margin="0,0,5,0" Click="DecreaseQty_Click" Tag="{Binding}"/>
+                                                <TextBlock Text="{Binding Quantity}" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="5,0"/>
+                                                <Button Content="+" Width="30" Height="30" Margin="5,0,10,0" Click="IncreaseQty_Click" Tag="{Binding}"/>
+                                                <Button Content="🗑️" Width="30" Height="30" Click="RemoveItem_Click" Tag="{Binding}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Column="1" Text="{Binding Total, StringFormat='₱{0:F2}'}" FontSize="16" FontWeight="Bold" Foreground="#DC2626" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Order Summary -->
+                <Border Grid.Row="2" Background="#F9FAFB" Padding="20">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="Subtotal:" FontSize="15"/>
+                            <TextBlock x:Name="SubtotalText" Text="₱0.00" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="Tax (12%):" FontSize="15"/>
+                            <TextBlock x:Name="TaxText" Text="₱0.00" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Separator Margin="0,10" Background="#D1D5DB"/>
+                        <Grid>
+                            <TextBlock Text="Total:" FontSize="20" FontWeight="Bold"/>
+                            <TextBlock x:Name="TotalText" Text="₱0.00" FontSize="24" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Action Buttons -->
+                <StackPanel Grid.Row="3" Margin="20">
+                    <Button Content="💳 Pay Now" Height="60" FontSize="18" FontWeight="Bold" Background="#DC2626" Foreground="White" Margin="0,0,0,10" Click="PayNow_Click"/>
+                    <Grid>
+                        <Button Content="🗑️ Clear Order" Width="150" Height="45" FontSize="14" HorizontalAlignment="Left" Click="ClearOrder_Click"/>
+                        <Button Content="⏸️ Hold Order" Width="150" Height="45" FontSize="14" HorizontalAlignment="Right" Click="HoldOrder_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

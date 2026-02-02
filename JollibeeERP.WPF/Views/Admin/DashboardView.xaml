@@ -1,0 +1,345 @@
+<UserControl x:Class="JollibeeERP.Views.Admin.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:viewmodels="clr-namespace:JollibeeERP.ViewModels"
+             Background="{StaticResource Gray50Brush}">
+
+    <UserControl.DataContext>
+        <viewmodels:DashboardViewModel/>
+    </UserControl.DataContext>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0">
+            <!-- Statistics Cards -->
+            <Grid Margin="0,0,0,30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Today's Sales -->
+                <Border Grid.Column="0" Style="{StaticResource StatCardStyle}" Margin="0,0,15,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <materialDesign:PackIcon Grid.Row="0" 
+                                                 Kind="CurrencyPhp" 
+                                                 Width="40" 
+                                                 Height="40" 
+                                                 Foreground="{StaticResource SuccessGreenBrush}"
+                                                 HorizontalAlignment="Left"/>
+
+                        <StackPanel Grid.Row="1" Margin="0,15,0,0">
+                            <TextBlock Text="{Binding TodaySales, StringFormat='₱{0:N2}'}" 
+                                       FontSize="32" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Today's Sales" 
+                                       FontSize="14" 
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="2" 
+                                   Text="↑ 12% from yesterday" 
+                                   FontSize="12" 
+                                   Foreground="{StaticResource SuccessGreenBrush}"
+                                   Margin="0,10,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- Total Orders -->
+                <Border Grid.Column="1" Style="{StaticResource StatCardStyle}" Margin="0,0,15,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <materialDesign:PackIcon Grid.Row="0" 
+                                                 Kind="ShoppingOutline" 
+                                                 Width="40" 
+                                                 Height="40" 
+                                                 Foreground="{StaticResource InfoBlueBrush}"
+                                                 HorizontalAlignment="Left"/>
+
+                        <StackPanel Grid.Row="1" Margin="0,15,0,0">
+                            <TextBlock Text="{Binding TotalOrders}" 
+                                       FontSize="32" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Total Orders" 
+                                       FontSize="14" 
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="2" 
+                                   Text="Today" 
+                                   FontSize="12" 
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="0,10,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- Low Stock Items -->
+                <Border Grid.Column="2" Style="{StaticResource StatCardStyle}" Margin="0,0,15,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <materialDesign:PackIcon Grid.Row="0" 
+                                                 Kind="AlertCircle" 
+                                                 Width="40" 
+                                                 Height="40" 
+                                                 Foreground="{StaticResource WarningOrangeBrush}"
+                                                 HorizontalAlignment="Left"/>
+
+                        <StackPanel Grid.Row="1" Margin="0,15,0,0">
+                            <TextBlock Text="{Binding LowStockItems}" 
+                                       FontSize="32" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Low Stock Items" 
+                                       FontSize="14" 
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="2" 
+                                   Text="Needs attention" 
+                                   FontSize="12" 
+                                   Foreground="{StaticResource WarningOrangeBrush}"
+                                   Margin="0,10,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- Active Employees -->
+                <Border Grid.Column="3" Style="{StaticResource StatCardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <materialDesign:PackIcon Grid.Row="0" 
+                                                 Kind="AccountGroup" 
+                                                 Width="40" 
+                                                 Height="40" 
+                                                 Foreground="{StaticResource PrimaryRedBrush}"
+                                                 HorizontalAlignment="Left"/>
+
+                        <StackPanel Grid.Row="1" Margin="0,15,0,0">
+                            <TextBlock Text="{Binding ActiveEmployees}" 
+                                       FontSize="32" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Active Employees" 
+                                       FontSize="14" 
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="2" 
+                                   Text="Currently working" 
+                                   FontSize="12" 
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="0,10,0,0"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Content Grid -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Column -->
+                <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                    <!-- Recent Orders -->
+                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,30">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,20">
+                                <TextBlock Text="Recent Orders" 
+                                           FontSize="20" 
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <Button Content="View All" 
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        HorizontalAlignment="Right"
+                                        Padding="15,8"/>
+                            </Grid>
+
+                            <DataGrid ItemsSource="{Binding RecentOrders}"
+                                      Style="{StaticResource ModernDataGridStyle}"
+                                      ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeaderStyle}"
+                                      CellStyle="{StaticResource ModernDataGridCellStyle}"
+                                      RowStyle="{StaticResource ModernDataGridRowStyle}"
+                                      MaxHeight="300">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Order #" Binding="{Binding OrderNumber}" Width="120"/>
+                                    <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="*"/>
+                                    <DataGridTextColumn Header="Type" Binding="{Binding OrderType}" Width="100"/>
+                                    <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat='₱{0:N2}'}" Width="100"/>
+                                    <DataGridTemplateColumn Header="Status" Width="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{StaticResource SuccessGreenBrush}" 
+                                                        CornerRadius="4" 
+                                                        Padding="8,4">
+                                                    <TextBlock Text="{Binding Status}" 
+                                                               Foreground="White" 
+                                                               FontSize="12"
+                                                               HorizontalAlignment="Center"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="Actions" Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="View" 
+                                                        Padding="10,5" 
+                                                        Background="{StaticResource InfoBlueBrush}"
+                                                        Foreground="White"
+                                                        BorderThickness="0"
+                                                        Cursor="Hand"
+                                                        Click="ViewOrderDetails_Click"
+                                                        Tag="{Binding OrderNumber}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Top Selling Items -->
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Top Selling Items" 
+                                       FontSize="20" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,0,0,20"/>
+
+                            <ItemsControl ItemsSource="{Binding TopSellingItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{StaticResource Gray200Brush}" 
+                                                BorderThickness="0,0,0,1" 
+                                                Padding="0,12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="{Binding Name}" 
+                                                               FontSize="15" 
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                                    <TextBlock Text="{Binding Category}" 
+                                                               FontSize="13" 
+                                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                                               Margin="0,2,0,0"/>
+                                                </StackPanel>
+
+                                                <TextBlock Grid.Column="1" 
+                                                           Text="{Binding Price, StringFormat='₱{0:N2}'}" 
+                                                           FontSize="16" 
+                                                           FontWeight="Bold"
+                                                           Foreground="{StaticResource PrimaryRedBrush}"
+                                                           VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Right Column -->
+                <StackPanel Grid.Column="1">
+                    <!-- Low Stock Alert -->
+                    <Border Style="{StaticResource CardStyle}" 
+                            Background="{StaticResource WarningOrangeBrush}"
+                            Margin="0,0,0,30">
+                        <StackPanel>
+                            <materialDesign:PackIcon Kind="AlertCircle" 
+                                                     Width="48" 
+                                                     Height="48" 
+                                                     Foreground="White"
+                                                     HorizontalAlignment="Center"
+                                                     Margin="0,0,0,15"/>
+                            <TextBlock Text="Low Stock Alert" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"
+                                       Foreground="White"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding LowStockItems, StringFormat='{}{0} items need reordering'}" 
+                                       FontSize="14" 
+                                       Foreground="White"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,15"/>
+                            <Button Content="View Details" 
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Background="White"
+                                    Foreground="{StaticResource WarningOrangeBrush}"
+                                    HorizontalAlignment="Stretch"
+                                    Click="ViewLowStockDetails_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Quick Actions -->
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Quick Actions" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,0,0,20"/>
+
+                            <Button Content="➕ New Order" 
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,0,0,10"
+                                    Click="NewOrder_Click"/>
+                            <Button Content="📦 Add Inventory" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,0,0,10"
+                                    Click="AddInventory_Click"/>
+                            <Button Content="📊 Generate Report" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,0,0,10"
+                                    Click="GenerateReport_Click"/>
+                            <Button Content="👥 Manage Staff" 
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Click="ManageStaff_Click"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

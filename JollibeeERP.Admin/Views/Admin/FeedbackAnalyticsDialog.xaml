@@ -1,0 +1,153 @@
+<Window x:Class="JollibeeERP.Views.Admin.FeedbackAnalyticsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Feedback Analytics" 
+        Height="700" Width="950"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#8B5CF6" Padding="25">
+            <StackPanel>
+                <TextBlock Text="📊 Feedback Analytics" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                <TextBlock Text="Insights and trends from customer feedback" FontSize="14" Foreground="White" Opacity="0.9"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25">
+            <StackPanel>
+                <!-- Summary Cards -->
+                <Grid Margin="0,0,0,25">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="20" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Average Rating" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock Text="4.5 ⭐" FontSize="26" FontWeight="Bold" Foreground="#8B5CF6"/>
+                            <TextBlock Text="↑ 0.3 from last month" FontSize="12" Foreground="#10B981" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="20" Margin="5,0">
+                        <StackPanel>
+                            <TextBlock Text="Total Feedback" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock Text="1,248" FontSize="26" FontWeight="Bold" Foreground="#10B981"/>
+                            <TextBlock Text="This month" FontSize="12" Foreground="#6B7280" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="White" CornerRadius="8" Padding="20" Margin="5,0">
+                        <StackPanel>
+                            <TextBlock Text="Response Rate" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock Text="87%" FontSize="26" FontWeight="Bold" Foreground="#3B82F6"/>
+                            <TextBlock Text="↑ 5% improvement" FontSize="12" Foreground="#10B981" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="3" Background="White" CornerRadius="8" Padding="20" Margin="10,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Satisfaction Score" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock Text="92%" FontSize="26" FontWeight="Bold" Foreground="#10B981"/>
+                            <TextBlock Text="Excellent" FontSize="12" Foreground="#6B7280" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Rating Distribution -->
+                <Border Background="White" CornerRadius="8" Padding="25" Margin="0,0,0,25">
+                    <StackPanel>
+                        <TextBlock Text="Rating Distribution" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="5 Stars" Width="80" FontSize="14"/>
+                                <Border Background="#10B981" Height="30" Width="400" CornerRadius="4">
+                                    <TextBlock Text="65% (812)" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="4 Stars" Width="80" FontSize="14"/>
+                                <Border Background="#3B82F6" Height="30" Width="250" CornerRadius="4">
+                                    <TextBlock Text="22% (275)" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="3 Stars" Width="80" FontSize="14"/>
+                                <Border Background="#F59E0B" Height="30" Width="100" CornerRadius="4">
+                                    <TextBlock Text="8% (100)" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="2 Stars" Width="80" FontSize="14"/>
+                                <Border Background="#FB923C" Height="30" Width="50" CornerRadius="4">
+                                    <TextBlock Text="3% (37)" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="1 Star" Width="80" FontSize="14"/>
+                                <Border Background="#EF4444" Height="30" Width="30" CornerRadius="4">
+                                    <TextBlock Text="2% (24)" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Top Feedback Topics -->
+                <Border Background="White" CornerRadius="8" Padding="25">
+                    <StackPanel>
+                        <TextBlock Text="Top Feedback Topics" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <DataGrid x:Name="TopicsGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  BorderThickness="1"
+                                  BorderBrush="#E5E7EB"
+                                  Height="200">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Topic" Binding="{Binding Topic}" Width="*"/>
+                                <DataGridTextColumn Header="Mentions" Binding="{Binding Mentions}" Width="100"/>
+                                <DataGridTextColumn Header="Sentiment" Binding="{Binding Sentiment}" Width="120"/>
+                                <DataGridTextColumn Header="Trend" Binding="{Binding Trend}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="2" Background="White" Padding="25" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <Grid>
+                <Button Content="📊 Export Report" Width="150" Padding="15,10" HorizontalAlignment="Left" Background="#8B5CF6" Foreground="White" FontWeight="SemiBold" Click="Export_Click" Height="40"/>
+                <Button Content="Close" Width="120" Padding="15,10" HorizontalAlignment="Right" Click="Close_Click" Height="40"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

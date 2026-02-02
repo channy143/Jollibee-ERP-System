@@ -1,0 +1,139 @@
+<Window x:Class="JollibeeERP.Views.StartupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Jollibee ERP System" 
+        Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Border Background="{StaticResource PrimaryGradient}" CornerRadius="20">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" Opacity="0.3" BlurRadius="30" ShadowDepth="0"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Close Button -->
+            <Button Grid.Row="0" 
+                    HorizontalAlignment="Right" 
+                    Margin="20"
+                    Style="{StaticResource IconButtonStyle}"
+                    Click="CloseButton_Click"
+                    Background="Transparent"
+                    Foreground="White">
+                <materialDesign:PackIcon Kind="Close" Width="24" Height="24"/>
+            </Button>
+
+            <!-- Content -->
+            <StackPanel Grid.Row="1" 
+                        VerticalAlignment="Center" 
+                        HorizontalAlignment="Center"
+                        Margin="50">
+
+                <!-- Logo/Title -->
+                <TextBlock Text="🍔 JOLLIBEE" 
+                           FontSize="48" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+
+                <TextBlock Text="Foods Corporation ERP System" 
+                           FontSize="20" 
+                           Foreground="White"
+                           Opacity="0.9"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,60"/>
+
+                <!-- Portal Selection -->
+                <Grid Width="600">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- User Portal Card -->
+                    <Border Grid.Column="0" 
+                            Style="{StaticResource HoverCardStyle}"
+                            Background="White"
+                            Padding="40"
+                            MouseLeftButtonDown="UserPortal_Click">
+                        <StackPanel>
+                            <materialDesign:PackIcon Kind="AccountGroup" 
+                                                     Width="64" 
+                                                     Height="64" 
+                                                     Foreground="{StaticResource AccentOrangeBrush}"
+                                                     HorizontalAlignment="Center"
+                                                     Margin="0,0,0,20"/>
+                            <TextBlock Text="Customer Portal" 
+                                       FontSize="22" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Order food, provide feedback, and earn rewards" 
+                                       FontSize="13" 
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0,0,0,20"/>
+                            <Button Content="ENTER" 
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Click="UserPortal_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Admin Portal Card -->
+                    <Border Grid.Column="2" 
+                            Style="{StaticResource HoverCardStyle}"
+                            Background="White"
+                            Padding="40"
+                            MouseLeftButtonDown="AdminPortal_Click">
+                        <StackPanel>
+                            <materialDesign:PackIcon Kind="ShieldAccount" 
+                                                     Width="64" 
+                                                     Height="64" 
+                                                     Foreground="{StaticResource PrimaryRedBrush}"
+                                                     HorizontalAlignment="Center"
+                                                     Margin="0,0,0,20"/>
+                            <TextBlock Text="Admin Portal" 
+                                       FontSize="22" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Manage orders, inventory, employees, and reports" 
+                                       FontSize="13" 
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0,0,0,20"/>
+                            <Button Content="LOGIN" 
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Click="AdminPortal_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Footer -->
+                <TextBlock Text="© 2024 Jollibee Foods Corporation. All rights reserved." 
+                           FontSize="12" 
+                           Foreground="White"
+                           Opacity="0.7"
+                           HorizontalAlignment="Center"
+                           Margin="0,60,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

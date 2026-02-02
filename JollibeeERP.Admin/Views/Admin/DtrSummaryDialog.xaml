@@ -1,0 +1,117 @@
+<Window x:Class="JollibeeERP.Views.Admin.DtrSummaryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DTR Summary"
+        Height="650" Width="1284"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="59*"/>
+            <ColumnDefinition Width="892*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#E53935" Padding="25" Grid.ColumnSpan="2">
+            <StackPanel>
+                <TextBlock Text="📋 DTR Summary" FontSize="26" FontWeight="Bold" Foreground="White" Margin="0,0,0,4"/>
+                <TextBlock x:Name="EmployeeNameText" FontSize="16" Foreground="White" Margin="0,0,0,2"/>
+                <TextBlock x:Name="PeriodText" FontSize="13" Foreground="White" Opacity="0.9"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25" Grid.ColumnSpan="2">
+            <StackPanel>
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Total Hours" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TotalHoursText" FontSize="18" FontWeight="Bold" Foreground="#059669"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Total Late (min)" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TotalLateText" FontSize="18" FontWeight="Bold" Foreground="#DC2626"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Total Undertime (min)" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TotalUndertimeText" FontSize="18" FontWeight="Bold" Foreground="#DC2626"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="3">
+                            <TextBlock Text="Total Overtime (hrs)" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TotalOvertimeText" FontSize="18" FontWeight="Bold" Foreground="#2563EB"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Absences" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TotalAbsencesText" FontSize="18" FontWeight="Bold" Foreground="#DC2626"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="5">
+                            <TextBlock Text="Time-Based Deduction" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TotalTimeBasedDeductionText" FontSize="18" FontWeight="Bold" Foreground="#92400E"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="6">
+                            <TextBlock Text="Absence Deduction" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TotalAbsenceDeductionText" FontSize="18" FontWeight="Bold" Foreground="#92400E"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Background="White" CornerRadius="8" Padding="20">
+                    <DataGrid x:Name="DtrGrid"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              BorderThickness="1"
+                              BorderBrush="#E5E7EB"
+                              RowHeight="32">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=yyyy-MM-dd}" Width="110"/>
+                            <DataGridTextColumn Header="Sched In" Binding="{Binding ScheduledIn, StringFormat=hh\\:mm}" Width="90"/>
+                            <DataGridTextColumn Header="Sched Out" Binding="{Binding ScheduledOut, StringFormat=hh\\:mm}" Width="90"/>
+                            <DataGridTextColumn Header="Time In" Binding="{Binding TimeIn, StringFormat=hh\\:mm}" Width="90"/>
+                            <DataGridTextColumn Header="Time Out" Binding="{Binding TimeOut, StringFormat=hh\\:mm}" Width="90"/>
+                            <DataGridTextColumn Header="Hours" Binding="{Binding HoursWorked, StringFormat={}{0:F2}}" Width="80"/>
+                            <DataGridTextColumn Header="Late (min)" Binding="{Binding LateMinutes}" Width="90"/>
+                            <DataGridTextColumn Header="Undertime (min)" Binding="{Binding UndertimeMinutes}" Width="110"/>
+                            <DataGridTextColumn Header="Overtime (hrs)" Binding="{Binding OvertimeHours, StringFormat={}{0:F2}}" Width="110"/>
+                            <DataGridTextColumn Header="Time-Based Deduction" Binding="{Binding DailyTimeBasedDeduction, StringFormat=₱{0:N2}}" Width="150"/>
+                            <DataGridTextColumn Header="Absence Deduction" Binding="{Binding DailyAbsenceDeduction, StringFormat=₱{0:N2}}" Width="150"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="White" Padding="20" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0" Grid.ColumnSpan="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="Export CSV" Width="140" Padding="14,8" HorizontalAlignment="Left" Background="#10B981" Foreground="White" FontWeight="SemiBold" Click="ExportCsv_Click" Height="38"/>
+                <Button Grid.Column="1" Content="Close" Width="120" Padding="14,8" HorizontalAlignment="Right" Click="Close_Click" Height="38" Foreground="White"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

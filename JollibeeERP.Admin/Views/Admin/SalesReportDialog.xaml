@@ -1,0 +1,122 @@
+<Window x:Class="JollibeeERP.Views.Admin.SalesReportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sales Report" 
+        Height="700" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#DC2626" Padding="25">
+            <StackPanel>
+                <TextBlock x:Name="ReportTitleText" Text="Daily Sales Report" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                <TextBlock x:Name="ReportDateText" Text="November 9, 2025" FontSize="14" Foreground="White" Opacity="0.9"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25">
+            <StackPanel>
+                <!-- Summary Cards -->
+                <Grid Margin="0,0,0,25">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="20" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Total Sales" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="TotalSalesText" Text="₱45,250.00" FontSize="24" FontWeight="Bold" Foreground="#DC2626"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="20" Margin="5,0">
+                        <StackPanel>
+                            <TextBlock Text="Total Orders" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="TotalOrdersText" Text="156" FontSize="24" FontWeight="Bold" Foreground="#10B981"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="White" CornerRadius="8" Padding="20" Margin="5,0">
+                        <StackPanel>
+                            <TextBlock Text="Avg Order Value" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="AvgOrderText" Text="₱290.06" FontSize="24" FontWeight="Bold" Foreground="#3B82F6"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="3" Background="White" CornerRadius="8" Padding="20" Margin="10,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Growth" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock Text="↑ 12.5%" FontSize="24" FontWeight="Bold" Foreground="#10B981"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Sales by Category -->
+                <Border Background="White" CornerRadius="8" Padding="25" Margin="0,0,0,25">
+                    <StackPanel>
+                        <TextBlock Text="Sales by Category" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <DataGrid x:Name="CategorySalesGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  BorderThickness="1"
+                                  BorderBrush="#E5E7EB"
+                                  Height="200">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
+                                <DataGridTextColumn Header="Items Sold" Binding="{Binding ItemsSold}" Width="120"/>
+                                <DataGridTextColumn Header="Revenue" Binding="{Binding Revenue, StringFormat='₱{0:N2}'}" Width="150"/>
+                                <DataGridTextColumn Header="% of Total" Binding="{Binding Percentage, StringFormat='{}{0:F1}%'}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Top Selling Items -->
+                <Border Background="White" CornerRadius="8" Padding="25">
+                    <StackPanel>
+                        <TextBlock Text="Top Selling Items" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <DataGrid x:Name="TopItemsGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  BorderThickness="1"
+                                  BorderBrush="#E5E7EB"
+                                  Height="200">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Rank" Binding="{Binding Rank}" Width="60"/>
+                                <DataGridTextColumn Header="Item Name" Binding="{Binding ItemName}" Width="*"/>
+                                <DataGridTextColumn Header="Quantity Sold" Binding="{Binding QuantitySold}" Width="120"/>
+                                <DataGridTextColumn Header="Revenue" Binding="{Binding Revenue, StringFormat='₱{0:N2}'}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="2" Background="White" Padding="25" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="📄 Export PDF" Width="130" Padding="15,10" Margin="0,0,10,0" Background="#DC2626" Foreground="White" FontWeight="SemiBold" Click="ExportPDF_Click" Height="40"/>
+                    <Button Content="📊 Export Excel" Width="140" Padding="15,10" Background="#10B981" Foreground="White" FontWeight="SemiBold" Click="ExportExcel_Click" Height="40"/>
+                </StackPanel>
+                <Button Content="Close" Width="120" Padding="15,10" HorizontalAlignment="Right" Click="Close_Click" Height="40" Foreground="White"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

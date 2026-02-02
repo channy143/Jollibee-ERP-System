@@ -1,0 +1,204 @@
+<Window x:Class="JollibeeERP.Views.Shared.ReceiptDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Receipt" 
+        Height="700" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="White"
+        ResizeMode="NoResize">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Receipt Content -->
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <Border x:Name="ReceiptContent" Background="White" Padding="30">
+                <StackPanel>
+                    <!-- Logo and Header -->
+                    <Border Background="#E53935" CornerRadius="10" Padding="20" Margin="0,0,0,20">
+                        <StackPanel>
+                            <TextBlock Text="🐝" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                            <TextBlock Text="JOLLIBEE" FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Bida ang Saya!" FontSize="14" Foreground="White" HorizontalAlignment="Center" Opacity="0.9"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Store Info -->
+                    <TextBlock Text="Jollibee ERP System" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                    <TextBlock Text="123 Main Street, City" FontSize="12" Foreground="#757575" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                    <TextBlock Text="Tel: (123) 456-7890" FontSize="12" Foreground="#757575" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                    <!-- Divider -->
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,1,0,0" Margin="0,0,0,15"/>
+
+                    <!-- Receipt Details -->
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Receipt No:" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="ReceiptNumberText" Text="#12345" FontSize="13" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Date:" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="DateText" Text="Nov 11, 2025 9:00 PM" FontSize="13" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="Cashier:" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="CashierText" Text="Admin" FontSize="13" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,20">
+                        <TextBlock Text="Order Type:" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="OrderTypeText" Text="Dine In" FontSize="13" HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <!-- Divider -->
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,1,0,0" Margin="0,0,0,15"/>
+
+                    <!-- Items Header -->
+                    <Grid Margin="0,0,0,10">
+                        <TextBlock Text="ITEM" FontSize="12" FontWeight="Bold" Foreground="#757575"/>
+                        <TextBlock Text="QTY" FontSize="12" FontWeight="Bold" Foreground="#757575" HorizontalAlignment="Center"/>
+                        <TextBlock Text="AMOUNT" FontSize="12" FontWeight="Bold" Foreground="#757575" HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <!-- Items List -->
+                    <ItemsControl x:Name="ItemsList" Margin="0,0,0,15">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    
+                                    <TextBlock Grid.Row="0" Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="200" HorizontalAlignment="Left"/>
+                                    <TextBlock Grid.Row="0" Text="{Binding Quantity}" FontSize="13" HorizontalAlignment="Center"/>
+                                    <TextBlock Grid.Row="0" Text="{Binding Total, StringFormat='₱{0:F2}'}" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                    
+                                    <TextBlock Grid.Row="1" Text="{Binding Price, StringFormat='@ ₱{0:F2} each'}" FontSize="11" Foreground="#9E9E9E" Margin="0,2,0,0"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Divider -->
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,1,0,0" Margin="0,0,0,15"/>
+
+                    <!-- Totals -->
+                    <Grid Margin="0,0,0,8">
+                        <TextBlock Text="Subtotal:" FontSize="14"/>
+                        <TextBlock x:Name="SubtotalText" Text="₱0.00" FontSize="14" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <TextBlock Text="Tax (12%):" FontSize="14"/>
+                        <TextBlock x:Name="TaxText" Text="₱0.00" FontSize="14" HorizontalAlignment="Right"/>
+                    </Grid>
+                    
+                    <!-- Divider -->
+                    <Border BorderBrush="#212121" BorderThickness="0,2,0,0" Margin="0,10,0,15"/>
+
+                    <!-- Total -->
+                    <Grid Margin="0,0,0,20">
+                        <TextBlock Text="TOTAL:" FontSize="18" FontWeight="Bold"/>
+                        <TextBlock x:Name="TotalText" Text="₱0.00" FontSize="22" FontWeight="Bold" Foreground="#E53935" HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <!-- Payment Info -->
+                    <Grid Margin="0,0,0,8">
+                        <TextBlock Text="Payment Method:" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="PaymentMethodText" Text="Cash" FontSize="13" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <TextBlock Text="Amount Paid:" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="AmountPaidText" Text="₱0.00" FontSize="13" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,20">
+                        <TextBlock Text="Change:" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="ChangeText" Text="₱0.00" FontSize="13" Foreground="#E53935" HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <!-- Divider -->
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,1,0,0" Margin="0,0,0,15"/>
+
+                    <!-- Footer Message -->
+                    <TextBlock Text="Thank you for choosing Jollibee!" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                    <TextBlock Text="Bida ang Saya!" FontSize="12" Foreground="#757575" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                    
+                    <!-- QR Code Placeholder -->
+                    <Border Background="#F5F5F5" CornerRadius="8" Padding="20" HorizontalAlignment="Center">
+                        <StackPanel>
+                            <TextBlock Text="📱" FontSize="48" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Scan for feedback" FontSize="11" Foreground="#757575" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="1" Background="#F9FAFB" BorderBrush="#E0E0E0" BorderThickness="0,1,0,0" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="🖨️ Print" Height="45" FontSize="14" FontWeight="SemiBold" 
+                        Background="#4CAF50" Foreground="White" BorderThickness="0" Margin="0,0,5,0"
+                        Click="Print_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button Grid.Column="1" Content="💾 Save" Height="45" FontSize="14" FontWeight="SemiBold" 
+                        Background="#2196F3" Foreground="White" BorderThickness="0" Margin="5,0,5,0"
+                        Click="Save_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button Grid.Column="2" Content="✓ Close" Height="45" FontSize="14" FontWeight="SemiBold" 
+                        Background="#757575" Foreground="White" BorderThickness="0" Margin="5,0,0,0"
+                        Click="Close_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

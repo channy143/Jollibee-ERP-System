@@ -1,0 +1,242 @@
+<Window x:Class="JollibeeERP.Views.Staff.MyAttendanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="My Attendance History" 
+        Height="600" 
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <!-- Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" Opacity="0.1" BlurRadius="10" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Button Style -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E53935"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C62828"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="📅 My Attendance History" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Foreground="#E53935"/>
+                    <TextBlock x:Name="EmployeeNameText"
+                               Text="Loading..." 
+                               FontSize="14" 
+                               Foreground="#666" 
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" 
+                        Content="✖ Close" 
+                        Style="{StaticResource ActionButtonStyle}"
+                        Background="#757575"
+                        Click="Close_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Filters -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="From:" 
+                           VerticalAlignment="Center" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,10,0"/>
+                <DatePicker x:Name="StartDatePicker" 
+                            Grid.Column="1"
+                            VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="3" 
+                           Text="To:" 
+                           VerticalAlignment="Center" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,10,0"/>
+                <DatePicker x:Name="EndDatePicker" 
+                            Grid.Column="4"
+                            VerticalAlignment="Center"/>
+
+                <Button Grid.Column="6" 
+                        Content="🔍 Filter" 
+                        Style="{StaticResource ActionButtonStyle}"
+                        Click="Filter_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Attendance Grid -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Summary -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                    <Border Background="#E8F5E9" 
+                            CornerRadius="5" 
+                            Padding="15,8" 
+                            Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="✅ Present: " 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#2E7D32"/>
+                            <TextBlock x:Name="PresentCountText" 
+                                       Text="0" 
+                                       FontWeight="Bold" 
+                                       Foreground="#2E7D32"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFEBEE" 
+                            CornerRadius="5" 
+                            Padding="15,8" 
+                            Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⏰ Late: " 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#C62828"/>
+                            <TextBlock x:Name="LateCountText" 
+                                       Text="0" 
+                                       FontWeight="Bold" 
+                                       Foreground="#C62828"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FFF3E0" 
+                            CornerRadius="5" 
+                            Padding="15,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⏱️ Total Hours: " 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#E65100"/>
+                            <TextBlock x:Name="TotalHoursText" 
+                                       Text="0.00" 
+                                       FontWeight="Bold" 
+                                       Foreground="#E65100"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- DataGrid -->
+                <DataGrid x:Name="AttendanceDataGrid" 
+                          Grid.Row="1"
+                          AutoGenerateColumns="False" 
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          SelectionMode="Single"
+                          GridLinesVisibility="None"
+                          HeadersVisibility="Column"
+                          RowHeight="45"
+                          Background="White"
+                          BorderThickness="0">
+                    
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Date" 
+                                            Binding="{Binding DateDisplay}" 
+                                            Width="150"/>
+                        <DataGridTextColumn Header="Day" 
+                                            Binding="{Binding DayOfWeek}" 
+                                            Width="100"/>
+                        <DataGridTextColumn Header="Time In" 
+                                            Binding="{Binding TimeInDisplay}" 
+                                            Width="120"/>
+                        <DataGridTextColumn Header="Time Out" 
+                                            Binding="{Binding TimeOutDisplay}" 
+                                            Width="120"/>
+                        <DataGridTextColumn Header="Hours Worked" 
+                                            Binding="{Binding HoursWorkedDisplay}" 
+                                            Width="130"/>
+                        <DataGridTextColumn Header="Status" 
+                                            Binding="{Binding StatusDisplay}" 
+                                            Width="100"/>
+                        <DataGridTextColumn Header="Notes" 
+                                            Binding="{Binding Notes}" 
+                                            Width="*"/>
+                    </DataGrid.Columns>
+
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="White"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#F5F5F5"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="3" Style="{StaticResource CardStyle}">
+            <TextBlock x:Name="RecordCountText" 
+                       Text="Showing 0 records" 
+                       FontSize="13" 
+                       Foreground="#666"
+                       HorizontalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>

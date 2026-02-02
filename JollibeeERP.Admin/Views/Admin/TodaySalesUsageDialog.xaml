@@ -1,0 +1,86 @@
+<Window x:Class="JollibeeERP.Views.Admin.TodaySalesUsageDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Today's Sales &amp; Ingredient Usage" 
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#DC2626" Padding="25">
+            <StackPanel>
+                <TextBlock Text="Today's Sales &amp; Ingredient Usage" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                <TextBlock x:Name="DateText" Text="Date" FontSize="14" Foreground="White" Opacity="0.9"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="Select Date:" FontSize="14" Foreground="#6B7280" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="DayPicker" Margin="10,0,0,0" SelectedDateChanged="DayPicker_SelectedDateChanged"/>
+                </StackPanel>
+                <!-- Products Sold Today -->
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Products Sold Today" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+                        <DataGrid x:Name="ProductGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  BorderThickness="1"
+                                  BorderBrush="#E5E7EB"
+                                  Height="250">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Item" Binding="{Binding ItemName}" Width="*"/>
+                                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="150"/>
+                                <DataGridTextColumn Header="Quantity Sold" Binding="{Binding QuantitySold}" Width="120"/>
+                                <DataGridTextColumn Header="Total Sales" Binding="{Binding TotalSales, StringFormat='₱{0:N2}'}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Ingredient Usage Today -->
+                <Border Background="White" CornerRadius="8" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Ingredient Usage Today" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+                        <DataGrid x:Name="IngredientGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  BorderThickness="1"
+                                  BorderBrush="#E5E7EB"
+                                  Height="250">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Ingredient" Binding="{Binding IngredientName}" Width="*"/>
+                                <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="100"/>
+                                <DataGridTextColumn Header="Quantity Used" Binding="{Binding QuantityUsed}" Width="130"/>
+                                <DataGridTextColumn Header="Current Stock" Binding="{Binding CurrentStock}" Width="130"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="2" Background="White" Padding="20" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="📄 Export PDF" Width="130" Padding="15,10" Margin="0,0,10,0" Background="#DC2626" Foreground="White" FontWeight="SemiBold" Click="ExportPDF_Click" Height="40"/>
+                    <Button Content="📊 Export Excel" Width="140" Padding="15,10" Background="#10B981" Foreground="White" FontWeight="SemiBold" Click="ExportExcel_Click" Height="40"/>
+                </StackPanel>
+                <Button Content="Close" Width="120" Padding="15,10" HorizontalAlignment="Right" Click="Close_Click" Height="40" Foreground="White"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

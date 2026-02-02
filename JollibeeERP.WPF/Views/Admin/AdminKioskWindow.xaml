@@ -1,0 +1,125 @@
+<Window x:Class="JollibeeERP.Views.Admin.AdminKioskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Kiosk Manager" 
+        Height="850" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#DC2626" Padding="25">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="🖥️ Admin Kiosk Manager" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                    <TextBlock Text="Monitor and manage self-service kiosk systems" FontSize="14" Foreground="White" Opacity="0.9"/>
+                </StackPanel>
+                <Button Content="Launch Customer Kiosk" Width="200" Padding="15,10" HorizontalAlignment="Right" Background="White" Foreground="#DC2626" FontWeight="Bold" Click="LaunchKiosk_Click" Height="40"/>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <Grid Grid.Row="1" Margin="25">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Column - Kiosk Status -->
+            <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="25" Margin="0,0,15,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Kiosk Status" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <DataGrid x:Name="KioskStatusGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  BorderThickness="1"
+                                  BorderBrush="#E5E7EB"
+                                  MaxHeight="400">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Kiosk ID" Binding="{Binding KioskId}" Width="100"/>
+                                <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
+                                <DataGridTemplateColumn Header="Status" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding StatusColor}" CornerRadius="4" Padding="8,4">
+                                                <TextBlock Text="{Binding Status}" Foreground="White" FontSize="12" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Orders Today" Binding="{Binding OrdersToday}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                            <Button Content="🔄 Refresh" Width="120" Padding="12,8" Margin="0,0,10,0" Click="Refresh_Click" Foreground="White" Height="40"/>
+                            <Button Content="⚙️ Configure" Width="120" Padding="12,8" Click="Configure_Click" Foreground="White" Height="40"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Right Column - Statistics & Controls -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- Statistics -->
+                    <Border Background="White" CornerRadius="8" Padding="25" Margin="0,0,0,20">
+                        <StackPanel>
+                            <TextBlock Text="Today's Statistics" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                            <Grid Margin="0,0,0,15">
+                                <TextBlock Text="Total Kiosk Orders:" FontSize="15"/>
+                                <TextBlock Text="248" FontSize="18" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,15">
+                                <TextBlock Text="Total Revenue:" FontSize="15"/>
+                                <TextBlock Text="₱68,450.00" FontSize="18" FontWeight="Bold" Foreground="#10B981" HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,15">
+                                <TextBlock Text="Average Order Value:" FontSize="15"/>
+                                <TextBlock Text="₱276.01" FontSize="18" FontWeight="Bold" Foreground="#3B82F6" HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <Grid>
+                                <TextBlock Text="Active Kiosks:" FontSize="15"/>
+                                <TextBlock Text="4 / 5" FontSize="18" FontWeight="Bold" Foreground="#F59E0B" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Quick Actions -->
+                    <Border Background="White" CornerRadius="8" Padding="25">
+                        <StackPanel>
+                            <TextBlock Text="Quick Actions" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                            <Button Content="🖥️ Launch Customer Kiosk" HorizontalAlignment="Stretch" Padding="15,12" Margin="0,0,0,10" Background="#DC2626" Foreground="White" FontWeight="SemiBold" Click="LaunchKiosk_Click" Height="40"/>
+                            <Button Content="📊 View Kiosk Reports" HorizontalAlignment="Stretch" Padding="15,12" Margin="0,0,0,10" Click="ViewReports_Click" Foreground="White" Height="40"/>
+                            <Button Content="⚙️ System Settings" HorizontalAlignment="Stretch" Padding="15,12" Margin="0,0,0,10" Click="Settings_Click" Foreground="White" Height="40"/>
+                            <Button Content="🔄 Restart All Kiosks" HorizontalAlignment="Stretch" Padding="15,12" Margin="0,0,0,10" Click="RestartAll_Click" Foreground="White" Height="40"/>
+                            <Button Content="📱 Send Notification" HorizontalAlignment="Stretch" Padding="15,12" Click="SendNotification_Click" Foreground="White" Height="40"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="White" Padding="25" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <Grid>
+                <TextBlock Text="Last updated: Just now" FontSize="14" Foreground="#6B7280" VerticalAlignment="Center"/>
+                <Button Content="Close" Width="120" Padding="15,10" HorizontalAlignment="Right" Click="Close_Click" Height="40"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

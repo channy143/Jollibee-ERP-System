@@ -1,0 +1,154 @@
+<Window x:Class="JollibeeERP.Views.Admin.RecordAttendanceDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Record Attendance" 
+        Height="500" 
+        Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Foreground" Value="#333"/>
+        </Style>
+
+        <Style x:Key="InputStyle" TargetType="Control">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E53935"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="30,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D32F2F"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E0E0E0"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="Padding" Value="30,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#BDBDBD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="8" Margin="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="#E53935" CornerRadius="8,8,0,0" Padding="20">
+                <TextBlock Text="📋 Record Attendance" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="White"/>
+            </Border>
+
+            <!-- Form -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Employee *" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox x:Name="EmployeeComboBox" 
+                              Style="{StaticResource InputStyle}"
+                              DisplayMemberPath="FullName"/>
+
+                    <TextBlock Text="Date *" Style="{StaticResource LabelStyle}"/>
+                    <DatePicker x:Name="DatePicker" 
+                                Style="{StaticResource InputStyle}"/>
+
+                    <TextBlock Text="Time In" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="TimeInTextBox" 
+                             Style="{StaticResource InputStyle}"
+                             Text="08:00"/>
+
+                    <TextBlock Text="Time Out" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="TimeOutTextBox" 
+                             Style="{StaticResource InputStyle}"
+                             Text="17:00"/>
+
+                    <TextBlock Text="Status *" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox x:Name="StatusComboBox" 
+                              Style="{StaticResource InputStyle}">
+                        <ComboBoxItem Content="present" IsSelected="True"/>
+                        <ComboBoxItem Content="late"/>
+                        <ComboBoxItem Content="absent"/>
+                        <ComboBoxItem Content="on_leave"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Notes" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="NotesTextBox" 
+                             Style="{StaticResource InputStyle}"
+                             Height="80"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" 
+                    Background="#F5F5F5" 
+                    CornerRadius="0,0,8,8" 
+                    Padding="20"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancel" 
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="0,0,10,0"
+                            Click="Cancel_Click"/>
+                    <Button Content="Save" 
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Click="Save_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,163 @@
+<Window x:Class="JollibeeERP.Views.Admin.MainDashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Jollibee ERP - Dashboard" 
+        Height="900" Width="1600"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="{StaticResource Gray50Brush}">
+
+    <Window.Resources>
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#40FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#60FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar Navigation -->
+        <Border Grid.Column="0" Background="{StaticResource PrimaryGradient}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo/Header -->
+                <StackPanel Grid.Row="0" Margin="20">
+                    <TextBlock Text="🍔 JOLLIBEE" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,5"/>
+                    <TextBlock Text="ERP System" 
+                               FontSize="14" 
+                               Foreground="White"
+                               Opacity="0.9"
+                               HorizontalAlignment="Center"/>
+                    <Separator Margin="0,15,0,0" Background="White" Opacity="0.2"/>
+                </StackPanel>
+
+                <!-- Navigation Menu -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <Button x:Name="DashboardButton" Content="📊 Dashboard" Style="{StaticResource NavButtonStyle}" Click="NavigateToDashboard"/>
+                        <Button x:Name="OrdersButton" Content="🛒 Orders" Style="{StaticResource NavButtonStyle}" Click="NavigateToOrders"/>
+                        <Button x:Name="InventoryButton" Content="📦 Inventory" Style="{StaticResource NavButtonStyle}" Click="NavigateToInventory"/>
+                        <Button x:Name="SalesButton" Content="💰 Sales &amp; Reports" Style="{StaticResource NavButtonStyle}" Click="NavigateToSales"/>
+                        <Button x:Name="HRButton" Content="👥 Human Resources" Style="{StaticResource NavButtonStyle}" Click="NavigateToHR"/>
+                        <Button x:Name="PayrollButton" Content="💵 Payroll" Style="{StaticResource NavButtonStyle}" Click="NavigateToPayroll"/>
+                        <Button x:Name="POSButton" Content="🖥️ POS System" Style="{StaticResource NavButtonStyle}" Click="NavigateToPOS"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- User Info & Logout -->
+                <StackPanel Grid.Row="2" Margin="15">
+                    <Separator Background="White" Opacity="0.2" Margin="0,0,0,15"/>
+                    <TextBlock x:Name="UserNameTextBlock" 
+                               Text="Admin User" 
+                               FontSize="14" 
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               Margin="0,0,0,5"/>
+                    <TextBlock x:Name="UserRoleTextBlock" 
+                               Text="Administrator" 
+                               FontSize="12" 
+                               Foreground="White"
+                               Opacity="0.8"
+                               Margin="0,0,0,15"/>
+                    <Button Content="🚪 Logout" 
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Foreground="#FFA71B1B"
+                            BorderBrush="White"
+                            Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar -->
+            <Border Grid.Row="0" 
+                    Background="White" 
+                    BorderBrush="{StaticResource Gray200Brush}" 
+                    BorderThickness="0,0,0,1"
+                    Padding="30,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock x:Name="PageTitleTextBlock" 
+                                   Text="Dashboard" 
+                                   FontSize="28" 
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock x:Name="PageSubtitleTextBlock" 
+                                   Text="Overview of your restaurant operations" 
+                                   FontSize="14" 
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Style="{StaticResource IconButtonStyle}" Margin="5">
+                            <materialDesign:PackIcon Kind="Bell" Width="24" Height="24"/>
+                        </Button>
+                        <Button Style="{StaticResource IconButtonStyle}" Margin="5">
+                            <materialDesign:PackIcon Kind="Cog" Width="24" Height="24"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content Frame -->
+            <Frame x:Name="ContentFrame" 
+                   Grid.Row="1" 
+                   NavigationUIVisibility="Hidden"
+                   Margin="30"/>
+        </Grid>
+    </Grid>
+</Window>

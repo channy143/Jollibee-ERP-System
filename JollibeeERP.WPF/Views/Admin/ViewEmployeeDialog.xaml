@@ -1,0 +1,113 @@
+<Window x:Class="JollibeeERP.Views.Admin.ViewEmployeeDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Employee Details" 
+        Height="650" Width="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#3B82F6" Padding="25">
+            <Grid>
+                <StackPanel>
+                    <TextBlock x:Name="FullNameText" Text="Employee Name" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="PositionText" Text="Position" FontSize="14" Foreground="White" Opacity="0.9"/>
+                </StackPanel>
+                <Border x:Name="StatusBorder" Background="#10B981" CornerRadius="4" Padding="10,5" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <TextBlock x:Name="StatusText" Text="Active" FontSize="14" Foreground="White" FontWeight="Bold"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25">
+            <StackPanel>
+                <!-- Basic Information -->
+                <Border Background="White" CornerRadius="8" Padding="25" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Basic Information" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="Employee ID:" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="EmployeeIdText" Text="EMP001" FontSize="15" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="Department:" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="DepartmentText" Text="Kitchen" FontSize="15" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="Contact:" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ContactText" Text="09171234567" FontSize="15" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="Email:" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="EmailText" Text="employee@jollibee.com" FontSize="15" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid>
+                            <TextBlock Text="Hire Date:" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="HireDateText" Text="January 15, 2023" FontSize="15" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Employment Details -->
+                <Border Background="White" CornerRadius="8" Padding="25" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Employment Details" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="Monthly Salary:" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="SalaryText" Text="₱25,000.00" FontSize="15" FontWeight="Bold" Foreground="#10B981" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="Attendance Rate:" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="AttendanceText" Text="95%" FontSize="15" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid>
+                            <TextBlock Text="Performance Rating:" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="PerformanceText" Text="Excellent" FontSize="15" Foreground="#10B981" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Performance Metrics -->
+                <Border Background="#FEF3C7" CornerRadius="8" Padding="25">
+                    <StackPanel>
+                        <TextBlock Text="📊 Performance Metrics" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="Tasks Completed:" FontSize="15"/>
+                            <TextBlock x:Name="TasksCompletedText" Text="248" FontSize="18" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid>
+                            <TextBlock Text="Customer Satisfaction:" FontSize="15"/>
+                            <TextBlock Text="4.8 ⭐" FontSize="18" FontWeight="Bold" Foreground="#F59E0B" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="2" Background="White" Padding="25" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <Grid>
+                <Button Content="✏️ Edit Employee" Width="150" Padding="15,10" HorizontalAlignment="Left" Background="#3B82F6" Foreground="White" FontWeight="SemiBold" Click="Edit_Click" Height="40"/>
+                <Button Content="Close" Width="120" Padding="15,10" HorizontalAlignment="Right" Click="Close_Click" Height="40" Foreground="White"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

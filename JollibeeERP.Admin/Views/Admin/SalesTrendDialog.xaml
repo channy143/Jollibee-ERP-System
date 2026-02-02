@@ -1,0 +1,128 @@
+<Window x:Class="JollibeeERP.Views.Admin.SalesTrendDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        Title="Sales Trend Analysis" 
+        Height="750" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#8B5CF6" Padding="25">
+            <StackPanel>
+                <TextBlock Text="📈 Sales Trend Analysis" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                <TextBlock Text="Track sales performance over time" FontSize="14" Foreground="White" Opacity="0.9"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Period Selection -->
+        <Border Grid.Row="1" Background="White" Padding="25" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Period:" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <ComboBox x:Name="PeriodComboBox" Width="150" Padding="10" FontSize="14" SelectionChanged="Period_Changed">
+                        <ComboBoxItem Content="Last 7 Days" IsSelected="True"/>
+                        <ComboBoxItem Content="Last 30 Days"/>
+                        <ComboBoxItem Content="Last 3 Months"/>
+                        <ComboBoxItem Content="Last 6 Months"/>
+                        <ComboBoxItem Content="Last Year"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="25">
+            <StackPanel>
+                <!-- Key Metrics -->
+                <Grid Margin="0,0,0,25">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="20" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Average Daily Sales" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="AvgDailySalesText" Text="₱0.00" FontSize="26" FontWeight="Bold" Foreground="#8B5CF6"/>
+                            <TextBlock x:Name="AvgGrowthText" Text="Loading..." FontSize="12" Foreground="#10B981" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="20" Margin="5,0">
+                        <StackPanel>
+                            <TextBlock Text="Peak Sales Day" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="PeakSalesDayText" Text="N/A" FontSize="26" FontWeight="Bold" Foreground="#DC2626"/>
+                            <TextBlock x:Name="PeakSalesAmountText" Text="₱0.00 total" FontSize="12" Foreground="#6B7280" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="White" CornerRadius="8" Padding="20" Margin="10,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Total Period Sales" FontSize="14" Foreground="#6B7280" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="TotalPeriodSalesText" Text="₱0.00" FontSize="26" FontWeight="Bold" Foreground="#10B981"/>
+                            <TextBlock x:Name="PeriodTrackedText" Text="0 days tracked" FontSize="12" Foreground="#6B7280" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Chart -->
+                <Border Background="White" CornerRadius="8" Padding="25" Margin="0,0,0,25">
+                    <StackPanel>
+                        <TextBlock Text="Sales Trend Chart" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+                        <lvc:CartesianChart x:Name="TrendChart" Height="350" LegendLocation="Bottom">
+                            <lvc:CartesianChart.AxisY>
+                                <lvc:Axis Title="Sales Amount" LabelFormatter="{Binding YFormatter}" Position="LeftBottom"/>
+                                <lvc:Axis Title="Orders" Position="RightTop" ShowLabels="True"/>
+                            </lvc:CartesianChart.AxisY>
+                            <lvc:CartesianChart.AxisX>
+                                <lvc:Axis Title="Date"/>
+                            </lvc:CartesianChart.AxisX>
+                        </lvc:CartesianChart>
+                    </StackPanel>
+                </Border>
+
+                <!-- Daily Breakdown -->
+                <Border Background="White" CornerRadius="8" Padding="25">
+                    <StackPanel>
+                        <TextBlock Text="Daily Sales Breakdown" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                        <DataGrid x:Name="DailySalesGrid"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  BorderThickness="1"
+                                  BorderBrush="#E5E7EB"
+                                  Height="250">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='MMM dd, yyyy'}" Width="150"/>
+                                <DataGridTextColumn Header="Day" Binding="{Binding DayOfWeek}" Width="100"/>
+                                <DataGridTextColumn Header="Orders" Binding="{Binding TotalOrders}" Width="100"/>
+                                <DataGridTextColumn Header="Sales" Binding="{Binding TotalSales, StringFormat='₱{0:N2}'}" Width="150"/>
+                                <DataGridTextColumn Header="Avg Order" Binding="{Binding AvgOrder, StringFormat='₱{0:N2}'}" Width="120"/>
+                                <DataGridTextColumn Header="Growth" Binding="{Binding Growth}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="3" Background="White" Padding="25" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+            <Grid>
+                <Button Content="📊 Export Analysis" Width="150" Padding="15,10" HorizontalAlignment="Left" Background="#8B5CF6" Foreground="White" FontWeight="SemiBold" Click="Export_Click" Height="40"/>
+                <Button Content="Close" Width="120" Padding="15,10" HorizontalAlignment="Right" Click="Close_Click" Height="40" Foreground="White"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

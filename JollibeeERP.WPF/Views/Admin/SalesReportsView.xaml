@@ -1,0 +1,88 @@
+<Page x:Class="JollibeeERP.Views.Admin.SalesReportsView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+      Background="{StaticResource Gray50Brush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0">
+            <!-- Sales Summary Cards -->
+            <Grid Margin="0,0,0,30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource StatCardStyle}" Margin="0,0,15,0">
+                    <StackPanel>
+                        <TextBlock Text="Today's Sales" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="TodaySalesText" Text="₱0.00" FontSize="32" FontWeight="Bold" Foreground="{StaticResource SuccessGreenBrush}" Margin="0,10,0,0"/>
+                        <TextBlock x:Name="TodayGrowthText" Text="Loading..." FontSize="12" Foreground="{StaticResource SuccessGreenBrush}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource StatCardStyle}" Margin="0,0,15,0">
+                    <StackPanel>
+                        <TextBlock Text="This Week" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="WeekSalesText" Text="₱0.00" FontSize="32" FontWeight="Bold" Foreground="{StaticResource InfoBlueBrush}" Margin="0,10,0,0"/>
+                        <TextBlock x:Name="WeekOrdersText" Text="0 orders" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="This Month" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="MonthSalesText" Text="₱0.00" FontSize="32" FontWeight="Bold" Foreground="{StaticResource PrimaryRedBrush}" Margin="0,10,0,0"/>
+                        <TextBlock x:Name="MonthOrdersText" Text="0 orders" FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Report Generation -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Generate Reports" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,20"/>
+                    
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox x:Name="ReportTypeComboBox" Grid.Column="0" Margin="0,0,10,0">
+                            <ComboBoxItem Content="Daily Sales Report" IsSelected="True"/>
+                            <ComboBoxItem Content="Weekly Sales Report"/>
+                            <ComboBoxItem Content="Monthly Sales Report"/>
+                            <ComboBoxItem Content="Product Performance"/>
+                            <ComboBoxItem Content="Revenue Analysis"/>
+                        </ComboBox>
+
+                        <DatePicker x:Name="ReportDatePicker" Grid.Column="1" Margin="0,0,10,0"/>
+
+                        <Button Grid.Column="2" Content="📊 Generate" Style="{StaticResource PrimaryButtonStyle}" Click="GenerateReport_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Sales Chart -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,20">
+                        <TextBlock Text="Sales Trend (Last 7 Days)" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <Button Content="📈 View Trend Analysis" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right" Click="ViewSalesTrend_Click"/>
+                    </Grid>
+                    <lvc:CartesianChart x:Name="SalesChart" Height="300" LegendLocation="Right">
+                        <lvc:CartesianChart.AxisY>
+                            <lvc:Axis Title="Sales Amount" LabelFormatter="{Binding YFormatter}"/>
+                        </lvc:CartesianChart.AxisY>
+                        <lvc:CartesianChart.AxisX>
+                            <lvc:Axis Title="Day"/>
+                        </lvc:CartesianChart.AxisX>
+                    </lvc:CartesianChart>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
